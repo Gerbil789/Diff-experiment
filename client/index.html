@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Change Review Experiment</title>
+  <title>Evaluating Change Visualization Layouts</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col justify-center items-center p-4">
@@ -13,10 +13,10 @@
     <!-- STEP 0: WELCOME -->
     <section id="step-welcome" class="space-y-6">
       <div>
-        <h1 class="text-2xl font-bold text-slate-800 mb-2">Welcome to the Change Review Study</h1>
+        <h1 class="text-2xl font-bold text-slate-800 mb-2">Evaluating Change Visualization Layouts</h1>
         <p class="text-slate-600 leading-relaxed">
-          In this study, you will inspect short proposed modifications and decide whether each change
-          satisfies a stated request <strong>without introducing any unintended modifications</strong>.
+          In this study, you will review short proposed changes across unified and side-by-side layouts 
+          and decide whether each one fulfills a stated request <strong>without introducing any unintended modifications</strong>. 
         </p>
       </div>
 
@@ -25,13 +25,14 @@
         <ul class="list-disc list-inside space-y-1">
           <li><strong>2 practice examples</strong> where you can see the expected answer right away.</li>
           <li><strong>16 review tasks</strong> displayed using different diff layouts.</li>
+          <li><strong>6-10 minutes</strong> of your time.</li>
         </ul>
       </div>
 
       <button
         type="button"
         onclick="showStep('step-onboarding')"
-        class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition"
+        class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 rounded-lg transition"
       >
         Continue
       </button>
@@ -80,7 +81,7 @@
           </button>
           <button
             type="submit"
-            class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition"
+            class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-lg transition"
           >
             Start
           </button>
@@ -129,7 +130,7 @@
             type="button"
             id="pilot-next-btn"
             onclick="handlePilotNext()"
-            class="w-full bg-blue-600 hover:bg-blue-700 text-white text-lg font-bold py-4 rounded-xl shadow transition"
+            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 rounded-lg transition"
           >
             Next
           </button>
@@ -174,10 +175,11 @@
 
     <!-- STEP 3: THANK YOU & RESULTS -->
     <section id="step-complete" class="hidden space-y-6">
-      <div id="thank-you-view" class="text-center space-y-5 py-6">
+      <div id="thank-you-view" class="text-center space-y-5 py-6 flex flex-col items-center">
+        <img src="hehe-cat.gif" alt="Hehe Cat" class="w-48 h-auto rounded-lg mx-auto shadow-sm" />
         <h2 class="text-2xl font-bold text-slate-800">Thank You!</h2>
         <p class="text-slate-600 max-w-lg mx-auto">
-          You have completed all review tasks. Your responses have been submitted.
+          Your responses have been submitted.
         </p>
         <div class="pt-2">
           <button

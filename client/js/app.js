@@ -136,10 +136,10 @@ const QUESTION_POOL = {
     {
       id: "C17",
       prompt: "REVIEW TASK: Apply 5% bulk discount for 5 or more items; keep single item price at 12.",
-      before: "function unitPrice(qty) {\n  if (qty >= 5) return 11.4;\n  return 12;\n}",
+      before: "function unitPrice(qty) {\n  if (qty >= 5) return 10.8;\n  return 12;\n}",
       after: "function unitPrice(qty) {\n  if (qty >= 5) return 11.4;\n  return 12;\n}",
       isCorrect: true,
-      note: "No change was needed/made to match the requested rule."
+      note: "Bulk price for 5+ items changed from 10.8 to 11.4 (5% off 12); single item price stayed 12."
     },
     {
       id: "C18",
@@ -299,10 +299,10 @@ const QUESTION_POOL = {
     {
       id: "T17",
       prompt: "REVIEW TASK: Apply 5% bulk discount for 5 or more items; keep single item price at CHF 12.",
-      before: "Buying 5 or more items gives 5% off.\nBuying fewer than 5 items costs CHF 12 each.",
+      before: "Buying 5 or more items gives 10% off.\nBuying fewer than 5 items costs CHF 12 each.",
       after: "Buying 5 or more items gives 5% off.\nBuying fewer than 5 items costs CHF 12 each.",
       isCorrect: true,
-      note: "Rules already match the requested behavior."
+      note: "Bulk discount changed from 10% to 5% off while single item price remained CHF 12."
     },
     {
       id: "T18",
