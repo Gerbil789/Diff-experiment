@@ -547,6 +547,55 @@ function renderStatistics() {
     `;
   }).join('');
 
+  const incorrectResults = state.results.filter((r) => !r.isCorrect);
+  const originalPool = QUESTION_POOL[state.userSelection.codeFamiliarity] || QUESTION_POOL.code;
+
+  let incorrectDetailsHtml = '';
+  if (incorrectResults.length > 0) {
+    const items = incorrectResults.map((r) => {
+      const questionDef = originalPool.find((q) => q.id === r.id);
+      const noteText = questionDef ? questionDef.note : '';
+      const userChoiceStr = r.userSelection ? 'Yes' : 'No';
+      const expectedStr = r.expectedAnswer ? 'Yes' : 'No';
+
+      const diffHtml = questionDef
+        ? (r.layout === 'unified'
+          ? renderUnified(questionDef.before, questionDef.after)
+          : renderSideBySide(questionDef.before, questionDef.after))
+        : '';
+
+      return `
+        <div class="p-3 bg-rose-50 border border-rose-200 rounded-lg space-y-2 text-sm min-w-0">
+          <div class="font-bold text-rose-900">
+            Task ${r.taskNumber} (${r.id}): <span class="font-normal text-slate-700">${escapeHtml(r.prompt)}</span>
+          </div>
+          <div class="text-xs text-rose-800">
+            Your Answer: <span class="font-semibold">${userChoiceStr}</span> |
+            Correct Answer: <span class="font-semibold">${expectedStr}</span> |
+            Layout: <span class="capitalize font-semibold">${r.layout}</span>
+          </div>
+          ${diffHtml ? `<div class="font-mono text-xs min-w-0">${diffHtml}</div>` : ''}
+          ${noteText ? `<div class="text-slate-700 text-xs pt-1 border-t border-rose-200/60"><strong>Why it's incorrect:</strong> ${escapeHtml(noteText)}</div>` : ''}
+        </div>
+      `;
+    }).join('');
+
+    incorrectDetailsHtml = `
+      <div class="space-y-3 pt-2">
+        <h3 class="text-base font-bold text-slate-800">Incorrect Answers Breakdown</h3>
+        <div class="space-y-3">
+          ${items}
+        </div>
+      </div>
+    `;
+  } else {
+    incorrectDetailsHtml = `
+      <div class="p-4 bg-emerald-50 border border-emerald-200 rounded-lg text-emerald-800 text-sm font-semibold text-center">
+        Great job! You answered all questions correctly.
+      </div>
+    `;
+  }
+
   document.getElementById('stats-summary').innerHTML = `
     <div class="grid grid-cols-3 gap-3 text-center">
       <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-3">
@@ -579,6 +628,8 @@ function renderStatistics() {
         </tbody>
       </table>
     </div>
+
+    ${incorrectDetailsHtml}
   `;
 }
 
