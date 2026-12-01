@@ -1,6 +1,4 @@
-One app that acts as http client for the client, and also as backend
-
-http://localhost:8080/
+C++ app that server static frontend files and also acts as backend api to store the results
 
 ## Build
 
