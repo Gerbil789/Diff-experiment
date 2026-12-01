@@ -2,6 +2,7 @@
 uploads/
 results/
 logs/
-server/build/
+bin/
 *.log
+*.pdf
 LOG.md

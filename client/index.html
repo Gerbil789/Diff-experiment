@@ -1,26 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Diff Experiment</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Change Review Experiment</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col justify-center items-center p-4">
 
-  <main class="w-full max-w-4xl bg-white rounded-xl shadow-md border border-slate-200 p-6 md:p-8">
+  <main class="w-full max-w-4xl bg-white rounded-xl shadow-md border border-slate-200 p-6 md:p-8 min-w-0">
+
+    <!-- STEP 0: WELCOME -->
+    <section id="step-welcome" class="space-y-6">
+      <div>
+        <h1 class="text-2xl font-bold text-slate-800 mb-2">Welcome to the Change Review Study</h1>
+        <p class="text-slate-600 leading-relaxed">
+          In this study, you will inspect short proposed modifications and decide whether each change
+          satisfies a stated request <strong>without introducing any unintended modifications</strong>.
+        </p>
+      </div>
+
+      <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-2 text-sm text-slate-700">
+        <p class="font-semibold text-slate-800">What to expect:</p>
+        <ul class="list-disc list-inside space-y-1">
+          <li><strong>2 practice examples</strong> where you can see the expected answer right away.</li>
+          <li><strong>16 review tasks</strong> displayed using different diff layouts.</li>
+        </ul>
+      </div>
+
+      <button
+        type="button"
+        onclick="showStep('step-onboarding')"
+        class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition"
+      >
+        Continue
+      </button>
+    </section>
 
     <!-- STEP 1: ONBOARDING -->
-    <section id="step-onboarding">
-      <h1 class="text-2xl font-bold text-slate-800 mb-2">Code Review Study</h1>
-      <p class="text-slate-600 mb-6">
-        You will review a series of proposed changes and decide whether they implement the requested change without introducing unintended modifications.
-      </p>
+    <section id="step-onboarding" class="hidden space-y-6">
+      <div>
+        <h2 class="text-xl font-bold text-slate-800 mb-1">Participant Setup</h2>
+        <p class="text-slate-600 text-sm">
+          Please provide a few brief details so we can assign you to the appropriate track. No personal identifying information is collected.
+        </p>
+      </div>
 
-      <form onsubmit="handleOnboardingSubmit(event)" class="space-y-6">
+      <form onsubmit="handleOnboardingSubmit(event)" class="space-y-5">
         <div>
-          <label class="block font-medium text-slate-700 mb-1">
-            Are you comfortable reading simple code (e.g., Python)?
+          <label for="code-familiarity" class="block font-medium text-slate-700 mb-1">
+            Are you comfortable reading simple code (e.g., Python, JavaScript, C)?
           </label>
           <select id="code-familiarity" required class="w-full border border-slate-300 rounded-lg p-2.5 bg-white text-slate-800">
             <option value="">-- Select option --</option>
@@ -30,7 +59,7 @@
         </div>
 
         <div>
-          <label class="block font-medium text-slate-700 mb-1">
+          <label for="diff-experience" class="block font-medium text-slate-700 mb-1">
             How familiar are you with diff tools (e.g., Git diffs)?
           </label>
           <select id="diff-experience" required class="w-full border border-slate-300 rounded-lg p-2.5 bg-white text-slate-800">
@@ -41,50 +70,139 @@
           </select>
         </div>
 
-        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 rounded-lg transition">
-          Start Experiment
-        </button>
+        <div class="flex gap-3">
+          <button
+            type="button"
+            onclick="showStep('step-welcome')"
+            class="px-5 py-3 border border-slate-300 hover:bg-slate-50 text-slate-700 font-medium rounded-lg transition"
+          >
+            Back
+          </button>
+          <button
+            type="submit"
+            class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition"
+          >
+            Start
+          </button>
+        </div>
       </form>
     </section>
 
-    <!-- STEP 2: TRIALS -->
-    <section id="step-task" class="hidden space-y-6">
-      <div class="flex justify-between items-center text-xs font-semibold text-slate-400">
-        <span id="task-progress">Task 1</span>
+    <!-- STEP 2A: PILOT PRACTICE (2 QUESTIONS) -->
+    <section id="step-pilot" class="hidden space-y-6 min-w-0">
+      <div class="flex justify-between items-center text-xs font-semibold uppercase tracking-wide text-indigo-600">
+        <span>Practice</span>
+        <span id="pilot-progress">Example 1 of 2</span>
       </div>
 
-      <div class="border-b pb-4">
-        <h2 class="text-lg font-bold text-slate-800" id="task-prompt">Loading...</h2>
+      <div class="border-b pb-4 min-w-0">
+        <h2 class="text-lg font-bold text-slate-800 break-words leading-snug" id="pilot-prompt">Loading...</h2>
       </div>
 
-      <div id="diff-container" class="font-mono text-sm overflow-x-auto"></div>
+      <div id="pilot-diff-container" class="font-mono text-sm min-w-0"></div>
 
-      <div class="pt-4 border-t space-y-3">
-        <p class="font-medium text-slate-700">Does this modification implement the request without introducing any unintended changes?</p>
-        <div class="flex gap-4">
-          <button onclick="recordAnswer(true)" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-2.5 rounded-lg transition">Yes</button>
-          <button onclick="recordAnswer(false)" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-medium py-2.5 rounded-lg transition">No</button>
+      <div class="pt-4 border-t space-y-4">
+        <p class="font-medium text-slate-700">
+          Does this modification implement the request without introducing any unintended changes?
+        </p>
+
+        <div id="pilot-choice-buttons" class="flex gap-4">
+          <button
+            type="button"
+            onclick="submitPilotAnswer(true)"
+            class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-2.5 rounded-lg transition"
+          >
+            Yes
+          </button>
+          <button
+            type="button"
+            onclick="submitPilotAnswer(false)"
+            class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-medium py-2.5 rounded-lg transition"
+          >
+            No
+          </button>
+        </div>
+
+        <div id="pilot-feedback-box" class="hidden space-y-4">
+          <div id="pilot-feedback-banner" class="p-4 rounded-lg border text-sm"></div>
+          <button
+            type="button"
+            id="pilot-next-btn"
+            onclick="handlePilotNext()"
+            class="w-full bg-blue-600 hover:bg-blue-700 text-white text-lg font-bold py-4 rounded-xl shadow transition"
+          >
+            Next
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- STEP 3: FEEDBACK -->
-    <section id="step-feedback" class="hidden space-y-6">
-      <h2 class="text-xl font-bold text-slate-800">Final Feedback</h2>
-      <p class="text-slate-600">Please share any thoughts or suggestions about the experiment (optional):</p>
-      
-      <form onsubmit="handleFeedbackSubmit(event)" class="space-y-4">
-        <textarea id="feedback-text" rows="4" class="w-full border border-slate-300 rounded-lg p-3 text-slate-800" placeholder="Your feedback..."></textarea>
-        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 rounded-lg transition">
-          Submit Experiment
-        </button>
-      </form>
+    <!-- STEP 2B: MAIN MEASURED TASKS (16 QUESTIONS) -->
+    <section id="step-task" class="hidden space-y-6 min-w-0">
+      <div class="flex justify-between items-center text-xs font-semibold text-slate-400">
+        <span id="task-progress">Task 1 of 16</span>
+      </div>
+
+      <div class="border-b pb-4 min-w-0">
+        <h2 class="text-lg font-bold text-slate-800 break-words leading-snug" id="task-prompt">Loading...</h2>
+      </div>
+
+      <div id="diff-container" class="font-mono text-sm min-w-0"></div>
+
+      <div class="pt-4 border-t space-y-3">
+        <p class="font-medium text-slate-700">
+          Does this modification implement the request without introducing any unintended changes?
+        </p>
+        <div class="flex gap-4">
+          <button
+            type="button"
+            onclick="recordAnswer(true)"
+            class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-2.5 rounded-lg transition"
+          >
+            Yes
+          </button>
+          <button
+            type="button"
+            onclick="recordAnswer(false)"
+            class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-medium py-2.5 rounded-lg transition"
+          >
+            No
+          </button>
+        </div>
+      </div>
     </section>
 
-    <!-- STEP 4: COMPLETE -->
-    <section id="step-complete" class="hidden text-center space-y-4 py-6">
-      <h2 class="text-2xl font-bold text-slate-800">Experiment Complete</h2>
-      <p class="text-slate-600">Your responses have been recorded successfully. Thank you!</p>
+    <!-- STEP 3: THANK YOU & RESULTS -->
+    <section id="step-complete" class="hidden space-y-6">
+      <div id="thank-you-view" class="text-center space-y-5 py-6">
+        <h2 class="text-2xl font-bold text-slate-800">Thank You!</h2>
+        <p class="text-slate-600 max-w-lg mx-auto">
+          You have completed all review tasks. Your responses have been submitted.
+        </p>
+        <div class="pt-2">
+          <button
+            type="button"
+            onclick="openResultsView()"
+            class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition"
+          >
+            Display Results
+          </button>
+        </div>
+      </div>
+
+      <div id="results-view" class="hidden space-y-6">
+        <div class="flex items-center justify-between border-b pb-3">
+          <h2 class="text-xl font-bold text-slate-800">Your Results</h2>
+          <button
+            type="button"
+            onclick="backToThankYouView()"
+            class="text-sm text-blue-600 hover:underline font-medium"
+          >
+            ← Back to Thank You
+          </button>
+        </div>
+        <div id="stats-summary" class="space-y-4"></div>
+      </div>
     </section>
 
   </main>

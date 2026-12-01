@@ -1,26 +1,29 @@
 One app that acts as http client for the client, and also as backend
 
+http://localhost:8080/
 
 ## Build
 
+Run this form the project root
 ```
-mkdir -p build && cd build
-cmake -DCMAKE_EXPORT_COMPILE_COMMANDS=ON ..
+mkdir -p bin && cd bin
+cmake ../server
 make -j$(nproc)
+cd ..
 ```
 
 ## Run
 
-- Run from the project root!
-
 ```
-./server/build/server
+./bin/server
 ```
 
 or
 
 ```
-nohup ./server/build/server > server.log 2>&1 &
+nohup ./bin/server > server.log 2>&1 &
 ```
 
 to keep it running
+
+
